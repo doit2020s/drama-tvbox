@@ -1,4 +1,5 @@
 [
+  {"key":"comic_motion","section":"漫剧","name":"漫剧｜动态漫","api":"https://cj.lziapi.com/api.php/provide/vod/from/lzm3u8/","category":"国产动漫","keyword":"动态漫"},
   {"key":"comic_sn","section":"漫剧","name":"漫剧｜索尼","api":"https://suoniapi.com/api.php/provide/vod/","category":"漫剧","search":false},
   {"key":"real_ai","section":"AI真人剧","name":"AI真人剧｜AI真人","api":"https://cj.lziapi.com/api.php/provide/vod/from/lzm3u8/","category":"AI漫剧","keyword":"AI真人"},
   {"key":"real_rev","section":"AI真人剧","name":"AI真人剧｜真人AI","api":"https://cj.lziapi.com/api.php/provide/vod/from/lzm3u8/","category":"AI漫剧","keyword":"真人AI"},

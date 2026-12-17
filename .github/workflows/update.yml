@@ -45,6 +45,7 @@ jobs:
           if test -f output/tvbox.json; then git add -- output/tvbox.json; fi
           if ! git diff --cached --quiet; then
             git commit -m '更新影视仓订阅及视频解码检测结果'
+            git -c credential.helper='!gh auth git-credential' pull --rebase origin main
             git -c credential.helper='!gh auth git-credential' push origin HEAD:main
           fi
       - name: 检查可用线路

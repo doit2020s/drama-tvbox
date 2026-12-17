@@ -180,7 +180,9 @@ def check(source):
         rows = query(api, ac="detail", t=tid, pg=1)["list"]
         rows = [r for r in rows if r.get("type_name") == category]
         if source.get("keyword"):
-            rows = [r for r in rows if re.search(r"AI真人|真人AI|仿真人", r["vod_name"], re.I)]
+            pattern = (r"AI真人|真人AI|仿真人" if source["section"] == "AI真人剧"
+                       else re.escape(source["keyword"]))
+            rows = [r for r in rows if re.search(pattern, r["vod_name"], re.I)]
         rows = list({r["vod_id"]: r for r in rows}.values())
         if not rows:
             raise ValueError("no_matches")

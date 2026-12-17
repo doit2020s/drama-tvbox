@@ -41,13 +41,25 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- output/status.json output/cloud.json
-          if test -f output/tvbox.json; then git add -- output/tvbox.json; fi
-          if ! git diff --cached --quiet; then
-            git commit -m '更新影视仓订阅及视频解码检测结果'
-            git -c credential.helper='!gh auth git-credential' pull --rebase origin main
-            git -c credential.helper='!gh auth git-credential' push origin HEAD:main
-          fi
+          export GIT_INDEX_FILE="$RUNNER_TEMP/subscribe.index"
+          for attempt in 1 2 3; do
+            git fetch --no-tags origin main
+            parent=$(git rev-parse FETCH_HEAD)
+            git read-tree "$parent"
+            if git diff --quiet "$GITHUB_SHA" "$parent" -- output/status.json output/tvbox.json config scripts; then
+              git add -- output/status.json output/tvbox.json
+            else
+              echo "已有新提交，仅写入云端报告。"
+              jq '.preserved_previous = true' output/cloud.json > "$RUNNER_TEMP/report"
+              cp "$RUNNER_TEMP/report" output/cloud.json
+            fi
+            git add -- output/cloud.json
+            tree=$(git write-tree)
+            commit=$(git commit-tree "$tree" -p "$parent" -m '更新影视仓订阅及视频解码检测结果')
+            if git -c credential.helper='!gh auth git-credential' push origin "$commit:refs/heads/main"; then exit 0; fi
+            sleep 3
+          done
+          exit 1
       - name: 检查可用线路
         run: |
           jq '{updated_at,verified,cached,coverage,preserved_previous}' output/cloud.json

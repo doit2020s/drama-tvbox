@@ -238,13 +238,18 @@ def main():
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         checks = list(pool.map(check, sources))
     now = dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).replace(microsecond=0)
-    data, status = build(sources, checks, read(OUT / "status.json", {}), now)
+    previous = read(OUT / "status.json", {})
+    data, status = build(sources, checks, previous, now)
     cloud = os.getenv("GITHUB_ACTIONS") == "true"
     status["origin"] = "github" if cloud else "local"
     status["preserved_previous"] = not bool(data["sites"])
     if cloud:
         # Regional CDN restrictions must not erase a more complete local check.
-        if len(status["coverage"]) < len(SECTIONS) and (OUT / "tvbox.json").exists():
+        recent_local = (previous.get("origin") == "local"
+                        and previous.get("verified", 0) > status["verified"]
+                        and now - dt.datetime.fromisoformat(previous["updated_at"])
+                        < dt.timedelta(hours=24))
+        if (recent_local or len(status["coverage"]) < len(SECTIONS)) and (OUT / "tvbox.json").exists():
             status["preserved_previous"] = True
         save(OUT / "cloud.json", status)
         if status["preserved_previous"]:

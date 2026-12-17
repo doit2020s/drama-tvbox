@@ -1,6 +1,18 @@
 {
   "sites": [
     {
+      "key": "comic_motion",
+      "name": "漫剧｜动态漫",
+      "type": 1,
+      "api": "https://cj.lziapi.com/api.php/provide/vod/from/lzm3u8/?wd=%E5%8A%A8%E6%80%81%E6%BC%AB",
+      "categories": [
+        "国产动漫"
+      ],
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
       "key": "comic_sn",
       "name": "漫剧｜索尼",
       "type": 1,

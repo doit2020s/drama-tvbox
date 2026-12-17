@@ -1,0 +1,52 @@
+name: 每日检测与更新
+on:
+  schedule:
+    - cron: '17 0 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - 'tests/**'
+      - 'config/**'
+      - '.github/workflows/update.yml'
+permissions:
+  contents: write
+concurrency:
+  group: update-main
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: 安装视频解码器
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get -qq update
+            sudo apt-get -qq install -y --no-install-recommends ffmpeg
+          fi
+      - name: 测试检测规则
+        run: python3 -m unittest discover -s tests -v
+      - name: 抽检各线路
+        run: python3 scripts/update.py
+      - name: 发布订阅和检测结果
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- output/status.json
+          if test -f output/tvbox.json; then git add -- output/tvbox.json; fi
+          if ! git diff --cached --quiet; then
+            git commit -m '更新影视仓订阅及视频解码检测结果'
+            git -c credential.helper='!gh auth git-credential' push origin HEAD:main
+          fi
+      - name: 检查可用线路
+        run: |
+          jq '{updated_at,verified,cached,coverage}' output/status.json
+          jq -e '.verified > 0' output/status.json

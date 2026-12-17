@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T16:21:42+08:00",
+  "updated_at": "2026-12-17T16:22:48+08:00",
   "verified": 0,
   "cached": 7,
   "coverage": [],
@@ -28,9 +28,9 @@
       "passed": 0,
       "tested": 3,
       "errors": [
-        "decode",
-        "decode",
-        "decode"
+        "playlist_HTTP_404",
+        "playlist_HTTP_404",
+        "playlist_HTTP_404"
       ],
       "tid": "52",
       "state": "cached",
@@ -45,9 +45,9 @@
       "passed": 0,
       "tested": 3,
       "errors": [
-        "decode",
-        "decode",
-        "decode"
+        "playlist_HTTP_404",
+        "playlist_HTTP_404",
+        "playlist_HTTP_404"
       ],
       "tid": "52",
       "state": "cached",
@@ -62,9 +62,9 @@
       "passed": 0,
       "tested": 3,
       "errors": [
-        "decode",
-        "decode",
-        "decode"
+        "playlist_HTTP_404",
+        "playlist_HTTP_404",
+        "playlist_HTTP_404"
       ],
       "tid": "52",
       "state": "cached",
@@ -79,9 +79,9 @@
       "passed": 0,
       "tested": 3,
       "errors": [
-        "decode",
-        "decode",
-        "decode"
+        "playlist_HTTP_404",
+        "playlist_HTTP_404",
+        "playlist_HTTP_404"
       ],
       "tid": "52",
       "state": "cached",
@@ -110,9 +110,9 @@
       "passed": 0,
       "tested": 3,
       "errors": [
-        "decode",
-        "decode",
-        "decode"
+        "playlist_HTTP_404",
+        "playlist_HTTP_404",
+        "playlist_HTTP_404"
       ],
       "tid": "46",
       "state": "cached",

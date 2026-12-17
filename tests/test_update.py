@@ -35,6 +35,11 @@ class UpdateTests(unittest.TestCase):
             ("https://example.org/b/list.m3u8", b"#EXTM3U\n#EXTINF:4,\npart.ts")]
         self.assertEqual(u.playlist("https://example.org/a"), "https://example.org/b/part.ts")
 
+    def test_scope_home(self):
+        source = dict(self.s)
+        del source["keyword"]
+        self.assertTrue(u.site_for(source, 52)["api"].endswith("?t=52"))
+
     def test_reject_html(self):
         with self.assertRaises(ValueError):
             u.decode(b"<html>blocked</html>" * 300)
@@ -49,6 +54,7 @@ class UpdateTests(unittest.TestCase):
     @patch.object(u, "query")
     def test_keywords(self, query, sample):
         query.side_effect = [{"class": [{"type_id": 9, "type_name": "AI漫剧"}]},
+                             {"class": [{"type_name": "AI漫剧"}], "list": [{"type_name": "AI漫剧"}]},
                              {"list": [{"type_name": "AI漫剧", "vod_id": 2, "vod_name": "普通剧"}]}]
         self.assertEqual(u.check(self.s)["passed"], 0)
         sample.assert_not_called()

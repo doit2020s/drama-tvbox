@@ -86,11 +86,13 @@ def query(api, **params):
     return json.loads(fetch(api)[1].decode("utf-8-sig"))
 
 
-def site_for(source):
+def site_for(source, tid=None):
     kw = source.get("keyword")
     api = source["api"]
     if kw:
         api += "?" + url.urlencode({"wd": kw})
+    elif tid is not None:
+        api += "?" + url.urlencode({"t": tid})
     searchable = int(not kw and source.get("search", True))
     return dict(key=source["key"], name=source["name"], type=1, api=api,
                 categories=[source["category"]], searchable=searchable,
@@ -132,16 +134,23 @@ def decode(data):
         raise ValueError("decode")
 
 
+def attempt(stage, action, *args, **kwargs):
+    try:
+        return action(*args, **kwargs)
+    except Exception as error:
+        raise ValueError(stage + "_" + reason(error)) from error
+
+
 def sample(api, row):
     vid = str(row["vod_id"])
-    detail = query(api, ac="detail", ids=vid)["list"][0]
+    detail = attempt("detail", query, api, ac="detail", ids=vid)["list"][0]
     if str(detail["vod_id"]) != vid:
         raise ValueError("id")
     first = detail["vod_play_url"].split("$$$")[0].split("#")[0].split("$")[-1]
     if not url.urlsplit(first).path.endswith(".m3u8"):
         raise ValueError("HLS")
-    segment = playlist(first)
-    decode(fetch(segment, segment=True)[1])
+    segment = attempt("playlist", playlist, first)
+    decode(attempt("segment", fetch, segment, segment=True)[1])
 
 
 def reason(exc):
@@ -159,6 +168,15 @@ def check(source):
         category = source["category"]
         classes = query(api, ac="list")["class"]
         tid = next(c["type_id"] for c in classes if c["type_name"] == category)
+        if not str(tid).isdigit():
+            raise ValueError("invalid_category")
+        result["tid"] = str(tid)
+        api = site_for(source, tid)["api"]
+        home = query(api)
+        if not any(c["type_name"] == category for c in home["class"]):
+            raise ValueError("home_class")
+        if not any(v["type_name"] == category for v in home["list"]):
+            raise ValueError("home_items")
         rows = query(api, ac="detail", t=tid, pg=1)["list"]
         rows = [r for r in rows if r.get("type_name") == category]
         if source.get("keyword"):
@@ -185,8 +203,10 @@ def build(sources, results, previous, now):
     old = {r["key"]: r for r in previous.get("checks", [])}
     current, fallback = [], []
     for source, r in zip(sources, results, strict=True):
-        site = site_for(source)
         last = old.get(r["key"], {})
+        if "tid" not in r and "tid" in last:
+            r["tid"] = last["tid"]
+        site = site_for(source, r.get("tid"))
         r["state"] = "offline"
         if r["passed"] >= 2:
             r.update(state="ok", last_ok=now.isoformat(), checked_api=site["api"],
@@ -217,7 +237,17 @@ def main():
         checks = list(pool.map(check, sources))
     now = dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).replace(microsecond=0)
     data, status = build(sources, checks, read(OUT / "status.json", {}), now)
+    cloud = os.getenv("GITHUB_ACTIONS") == "true"
+    status["origin"] = "github" if cloud else "local"
     status["preserved_previous"] = not bool(data["sites"])
+    if cloud:
+        # Regional CDN restrictions must not erase a more complete local check.
+        if len(status["coverage"]) < len(SECTIONS) and (OUT / "tvbox.json").exists():
+            status["preserved_previous"] = True
+        save(OUT / "cloud.json", status)
+        if status["preserved_previous"]:
+            print("Cloud coverage incomplete. Preserving the previous subscription.")
+            return
     if data["sites"]:
         save(OUT / "tvbox.json", data)
     save(OUT / "status.json", status)

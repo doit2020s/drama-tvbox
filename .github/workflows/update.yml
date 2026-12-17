@@ -18,7 +18,7 @@ concurrency:
 jobs:
   verify:
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-24.04
+    runs-on: macos-15
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
@@ -26,10 +26,9 @@ jobs:
           persist-credentials: false
       - name: 安装视频解码器
         run: |
-          if ! command -v ffmpeg >/dev/null; then
-            sudo apt-get -qq update
-            sudo apt-get -qq install -y --no-install-recommends ffmpeg
-          fi
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --require-hashes --only-binary=:all: -r requirements-ci.txt
+          echo "FFMPEG=$(.venv/bin/python -c 'import imageio_ffmpeg as ff; print(ff.get_ffmpeg_exe())')" >> "$GITHUB_ENV"
       - name: 测试检测规则
         run: python3 -m unittest discover -s tests -v
       - name: 抽检各线路
@@ -40,7 +39,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- output/status.json
+          git add -- output/status.json output/cloud.json
           if test -f output/tvbox.json; then git add -- output/tvbox.json; fi
           if ! git diff --cached --quiet; then
             git commit -m '更新影视仓订阅及视频解码检测结果'
@@ -48,5 +47,8 @@ jobs:
           fi
       - name: 检查可用线路
         run: |
-          jq '{updated_at,verified,cached,coverage}' output/status.json
-          jq -e '.verified > 0' output/status.json
+          jq '{updated_at,verified,cached,coverage,preserved_previous}' output/cloud.json
+          if ! jq -e '.verified > 0' output/cloud.json; then
+            echo "::warning::云端无通过线路，已保留最近验证的订阅，请查看 cloud.json"
+          fi
+          jq -e '.sites | length > 0' output/tvbox.json

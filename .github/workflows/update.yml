@@ -21,14 +21,16 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: 安装视频解码器
         run: |
-          python3 -m venv .venv
-          .venv/bin/python -m pip install --require-hashes --only-binary=:all: -r requirements-ci.txt
-          echo "FFMPEG=$(.venv/bin/python -c 'import imageio_ffmpeg as ff; print(ff.get_ffmpeg_exe())')" >> "$GITHUB_ENV"
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get -qq update
+            sudo apt-get -qq install -y --no-install-recommends ffmpeg
+          fi
+          ffmpeg -version
       - name: 测试检测规则
         run: python3 -m unittest discover -s tests -v
       - name: 抽检各线路

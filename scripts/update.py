@@ -131,7 +131,7 @@ def decode(data):
            "-threads", "1", "-f", "rawvideo", "pipe:1"]
     p = subprocess.run(cmd, input=data[offset:], capture_output=True, timeout=12)
     if p.returncode or len(p.stdout) != 256:
-        raise ValueError("decode")
+        raise ValueError(f"decode_rc{p.returncode}_n{len(p.stdout)}")
 
 
 def attempt(stage, action, *args, **kwargs):
@@ -154,7 +154,7 @@ def sample(api, row):
 
 
 def reason(exc):
-    if type(exc) == ValueError and re.fullmatch("[a-zA-Z0-9_]{1,24}", str(exc)):
+    if type(exc) == ValueError and re.fullmatch("[a-zA-Z0-9_-]{1,32}", str(exc)):
         return str(exc)
     return type(exc).__name__
 

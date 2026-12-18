@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T16:25:39+08:00",
+  "updated_at": "2026-12-18T13:23:41+08:00",
   "verified": 0,
   "cached": 8,
   "coverage": [],
@@ -64,7 +64,7 @@
       "errors": [
         "playlist_HTTP_404",
         "playlist_HTTP_404",
-        "playlist_HTTP_404"
+        "IndexError"
       ],
       "tid": "52",
       "state": "cached",
@@ -125,11 +125,9 @@
       "section": "短剧",
       "name": "短剧｜量子",
       "passed": 0,
-      "tested": 3,
+      "tested": 0,
       "errors": [
-        "playlist_HTTP_404",
-        "playlist_HTTP_404",
-        "playlist_HTTP_404"
+        "curl_28"
       ],
       "tid": "46",
       "state": "cached",

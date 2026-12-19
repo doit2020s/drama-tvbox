@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-17T16:23:24+08:00",
-  "verified": 8,
-  "cached": 0,
+  "updated_at": "2026-12-19T09:17:42+08:00",
+  "verified": 9,
+  "cached": 1,
   "coverage": [
     "漫剧",
     "AI真人剧",
@@ -18,7 +18,7 @@
       "errors": [],
       "tid": "29",
       "state": "ok",
-      "last_ok": "2026-12-17T16:23:24+08:00",
+      "last_ok": "2026-12-19T09:17:42+08:00",
       "checked_api": "https://cj.lziapi.com/api.php/provide/vod/from/lzm3u8/?wd=%E5%8A%A8%E6%80%81%E6%BC%AB",
       "checked_category": "国产动漫"
     },
@@ -31,7 +31,7 @@
       "errors": [],
       "tid": "76",
       "state": "ok",
-      "last_ok": "2026-12-17T16:23:24+08:00",
+      "last_ok": "2026-12-19T09:17:42+08:00",
       "checked_api": "https://suoniapi.com/api.php/provide/vod/?t=76",
       "checked_category": "漫剧"
     },
@@ -44,7 +44,7 @@
       "errors": [],
       "tid": "52",
       "state": "ok",
-      "last_ok": "2026-12-17T16:23:24+08:00",
+      "last_ok": "2026-12-19T09:17:42+08:00",
       "checked_api": "https://cj.lziapi.com/api.php/provide/vod/from/lzm3u8/?wd=AI%E7%9C%9F%E4%BA%BA",
       "checked_category": "AI漫剧"
     },
@@ -52,11 +52,14 @@
       "key": "real_rev",
       "section": "AI真人剧",
       "name": "AI真人剧｜真人AI",
-      "passed": 3,
+      "passed": 1,
       "tested": 3,
-      "errors": [],
+      "errors": [
+        "IndexError",
+        "IndexError"
+      ],
       "tid": "52",
-      "state": "ok",
+      "state": "cached",
       "last_ok": "2026-12-17T16:23:24+08:00",
       "checked_api": "https://cj.lziapi.com/api.php/provide/vod/from/lzm3u8/?wd=%E7%9C%9F%E4%BA%BAAI",
       "checked_category": "AI漫剧"
@@ -70,7 +73,7 @@
       "errors": [],
       "tid": "52",
       "state": "ok",
-      "last_ok": "2026-12-17T16:23:24+08:00",
+      "last_ok": "2026-12-19T09:17:42+08:00",
       "checked_api": "https://cj.lziapi.com/api.php/provide/vod/from/lzm3u8/?wd=%E4%BB%BF%E7%9C%9F%E4%BA%BA",
       "checked_category": "AI漫剧"
     },
@@ -83,7 +86,7 @@
       "errors": [],
       "tid": "52",
       "state": "ok",
-      "last_ok": "2026-12-17T16:23:24+08:00",
+      "last_ok": "2026-12-19T09:17:42+08:00",
       "checked_api": "https://cj.lziapi.com/api.php/provide/vod/from/lzm3u8/?t=52",
       "checked_category": "AI漫剧"
     },
@@ -91,15 +94,14 @@
       "key": "comic_bf",
       "section": "AI漫剧",
       "name": "AI漫剧｜暴风",
-      "passed": 0,
+      "passed": 3,
       "tested": 3,
-      "errors": [
-        "playlist_curl_35",
-        "playlist_curl_35",
-        "playlist_curl_35"
-      ],
+      "errors": [],
       "tid": "68",
-      "state": "offline"
+      "state": "ok",
+      "last_ok": "2026-12-19T09:17:42+08:00",
+      "checked_api": "https://bfzyapi.com/api.php/provide/vod/?t=68",
+      "checked_category": "AI漫剧"
     },
     {
       "key": "short_lz",
@@ -110,7 +112,7 @@
       "errors": [],
       "tid": "46",
       "state": "ok",
-      "last_ok": "2026-12-17T16:23:24+08:00",
+      "last_ok": "2026-12-19T09:17:42+08:00",
       "checked_api": "https://cj.lziapi.com/api.php/provide/vod/from/lzm3u8/?t=46",
       "checked_category": "短剧"
     },
@@ -118,15 +120,14 @@
       "key": "short_bf",
       "section": "短剧",
       "name": "短剧｜暴风",
-      "passed": 0,
+      "passed": 3,
       "tested": 3,
-      "errors": [
-        "playlist_curl_35",
-        "playlist_curl_35",
-        "playlist_curl_35"
-      ],
+      "errors": [],
       "tid": "58",
-      "state": "offline"
+      "state": "ok",
+      "last_ok": "2026-12-19T09:17:42+08:00",
+      "checked_api": "https://bfzyapi.com/api.php/provide/vod/?t=58",
+      "checked_category": "短剧大全"
     },
     {
       "key": "short_bd",
@@ -137,7 +138,7 @@
       "errors": [],
       "tid": "54",
       "state": "ok",
-      "last_ok": "2026-12-17T16:23:24+08:00",
+      "last_ok": "2026-12-19T09:17:42+08:00",
       "checked_api": "https://api.apibdzy.com/api.php/provide/vod/?t=54",
       "checked_category": "ai短剧"
     }

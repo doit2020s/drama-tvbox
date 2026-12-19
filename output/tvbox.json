@@ -37,18 +37,6 @@
       "filterable": 0
     },
     {
-      "key": "real_rev",
-      "name": "AI真人剧｜真人AI",
-      "type": 1,
-      "api": "https://cj.lziapi.com/api.php/provide/vod/from/lzm3u8/?wd=%E7%9C%9F%E4%BA%BAAI",
-      "categories": [
-        "AI漫剧"
-      ],
-      "searchable": 0,
-      "quickSearch": 0,
-      "filterable": 0
-    },
-    {
       "key": "real_sim",
       "name": "AI真人剧｜仿真人",
       "type": 1,
@@ -73,12 +61,36 @@
       "filterable": 0
     },
     {
+      "key": "comic_bf",
+      "name": "AI漫剧｜暴风",
+      "type": 1,
+      "api": "https://bfzyapi.com/api.php/provide/vod/?t=68",
+      "categories": [
+        "AI漫剧"
+      ],
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
       "key": "short_lz",
       "name": "短剧｜量子",
       "type": 1,
       "api": "https://cj.lziapi.com/api.php/provide/vod/from/lzm3u8/?t=46",
       "categories": [
         "短剧"
+      ],
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "short_bf",
+      "name": "短剧｜暴风",
+      "type": 1,
+      "api": "https://bfzyapi.com/api.php/provide/vod/?t=58",
+      "categories": [
+        "短剧大全"
       ],
       "searchable": 1,
       "quickSearch": 1,
@@ -94,6 +106,18 @@
       ],
       "searchable": 1,
       "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "real_rev",
+      "name": "AI真人剧｜真人AI（待复检）",
+      "type": 1,
+      "api": "https://cj.lziapi.com/api.php/provide/vod/from/lzm3u8/?wd=%E7%9C%9F%E4%BA%BAAI",
+      "categories": [
+        "AI漫剧"
+      ],
+      "searchable": 0,
+      "quickSearch": 0,
       "filterable": 0
     }
   ]

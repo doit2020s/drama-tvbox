@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T13:12:55+08:00",
+  "updated_at": "2026-12-20T13:00:15+08:00",
   "verified": 0,
   "cached": 10,
   "coverage": [],
@@ -62,7 +62,7 @@
       "passed": 0,
       "tested": 3,
       "errors": [
-        "playlist_HTTP_404",
+        "IndexError",
         "IndexError",
         "IndexError"
       ],

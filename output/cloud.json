@@ -1,8 +1,10 @@
 {
-  "updated_at": "2026-12-25T13:59:54+08:00",
-  "verified": 0,
-  "cached": 6,
-  "coverage": [],
+  "updated_at": "2026-12-26T13:53:23+08:00",
+  "verified": 1,
+  "cached": 7,
+  "coverage": [
+    "漫剧"
+  ],
   "checks": [
     {
       "key": "comic_motion",
@@ -12,12 +14,12 @@
       "tested": 3,
       "errors": [
         "playlist_HTTP_404",
-        "detail_curl_28",
+        "playlist_HTTP_404",
         "playlist_HTTP_404"
       ],
       "tid": "29",
       "state": "cached",
-      "last_ok": "2026-12-24T09:18:53+08:00",
+      "last_ok": "2026-12-26T09:17:35+08:00",
       "checked_api": "https://cj.lziapi.com/api.php/provide/vod/from/lzm3u8/?wd=%E5%8A%A8%E6%80%81%E6%BC%AB",
       "checked_category": "国产动漫"
     },
@@ -25,15 +27,14 @@
       "key": "comic_sn",
       "section": "漫剧",
       "name": "漫剧｜索尼",
-      "passed": 0,
+      "passed": 3,
       "tested": 3,
-      "errors": [
-        "playlist_HTTP_403",
-        "playlist_HTTP_403",
-        "playlist_HTTP_403"
-      ],
+      "errors": [],
       "tid": "76",
-      "state": "offline"
+      "state": "ok",
+      "last_ok": "2026-12-26T13:53:23+08:00",
+      "checked_api": "https://suoniapi.com/api.php/provide/vod/?t=76",
+      "checked_category": "漫剧"
     },
     {
       "key": "real_ai",
@@ -47,18 +48,19 @@
         "playlist_HTTP_404"
       ],
       "tid": "52",
-      "state": "offline"
+      "state": "cached",
+      "last_ok": "2026-12-26T09:17:35+08:00",
+      "checked_api": "https://cj.lziapi.com/api.php/provide/vod/from/lzm3u8/?wd=AI%E7%9C%9F%E4%BA%BA",
+      "checked_category": "AI漫剧"
     },
     {
       "key": "real_rev",
       "section": "AI真人剧",
       "name": "AI真人剧｜真人AI",
       "passed": 0,
-      "tested": 3,
+      "tested": 0,
       "errors": [
-        "IndexError",
-        "IndexError",
-        "IndexError"
+        "curl_28"
       ],
       "tid": "52",
       "state": "offline"
@@ -71,12 +73,12 @@
       "tested": 3,
       "errors": [
         "playlist_HTTP_404",
-        "detail_curl_28",
+        "playlist_HTTP_404",
         "playlist_HTTP_404"
       ],
       "tid": "52",
       "state": "cached",
-      "last_ok": "2026-12-24T09:18:53+08:00",
+      "last_ok": "2026-12-26T09:17:35+08:00",
       "checked_api": "https://cj.lziapi.com/api.php/provide/vod/from/lzm3u8/?wd=%E4%BB%BF%E7%9C%9F%E4%BA%BA",
       "checked_category": "AI漫剧"
     },
@@ -85,13 +87,15 @@
       "section": "AI漫剧",
       "name": "AI漫剧｜量子",
       "passed": 0,
-      "tested": 0,
+      "tested": 3,
       "errors": [
-        "curl_28"
+        "playlist_HTTP_404",
+        "detail_curl_28",
+        "playlist_HTTP_404"
       ],
       "tid": "52",
       "state": "cached",
-      "last_ok": "2026-12-24T09:18:53+08:00",
+      "last_ok": "2026-12-26T09:17:35+08:00",
       "checked_api": "https://cj.lziapi.com/api.php/provide/vod/from/lzm3u8/?t=52",
       "checked_category": "AI漫剧"
     },
@@ -108,7 +112,7 @@
       ],
       "tid": "68",
       "state": "cached",
-      "last_ok": "2026-12-24T09:18:53+08:00",
+      "last_ok": "2026-12-26T09:17:35+08:00",
       "checked_api": "https://bfzyapi.com/api.php/provide/vod/?t=68",
       "checked_category": "AI漫剧"
     },
@@ -125,7 +129,7 @@
       ],
       "tid": "46",
       "state": "cached",
-      "last_ok": "2026-12-24T09:18:53+08:00",
+      "last_ok": "2026-12-26T09:17:35+08:00",
       "checked_api": "https://cj.lziapi.com/api.php/provide/vod/from/lzm3u8/?t=46",
       "checked_category": "短剧"
     },
@@ -154,7 +158,7 @@
       ],
       "tid": "54",
       "state": "cached",
-      "last_ok": "2026-12-24T09:18:53+08:00",
+      "last_ok": "2026-12-26T09:17:35+08:00",
       "checked_api": "https://api.apibdzy.com/api.php/provide/vod/?t=54",
       "checked_category": "ai短剧"
     }

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T13:53:23+08:00",
+  "updated_at": "2026-12-27T13:45:23+08:00",
   "verified": 1,
   "cached": 7,
   "coverage": [
@@ -13,7 +13,7 @@
       "passed": 0,
       "tested": 3,
       "errors": [
-        "playlist_HTTP_404",
+        "detail_curl_28",
         "playlist_HTTP_404",
         "playlist_HTTP_404"
       ],
@@ -32,7 +32,7 @@
       "errors": [],
       "tid": "76",
       "state": "ok",
-      "last_ok": "2026-12-26T13:53:23+08:00",
+      "last_ok": "2026-12-27T13:45:23+08:00",
       "checked_api": "https://suoniapi.com/api.php/provide/vod/?t=76",
       "checked_category": "漫剧"
     },
@@ -58,9 +58,11 @@
       "section": "AI真人剧",
       "name": "AI真人剧｜真人AI",
       "passed": 0,
-      "tested": 0,
+      "tested": 3,
       "errors": [
-        "curl_28"
+        "IndexError",
+        "IndexError",
+        "IndexError"
       ],
       "tid": "52",
       "state": "offline"
@@ -70,11 +72,9 @@
       "section": "AI真人剧",
       "name": "AI真人剧｜仿真人",
       "passed": 0,
-      "tested": 3,
+      "tested": 0,
       "errors": [
-        "playlist_HTTP_404",
-        "playlist_HTTP_404",
-        "playlist_HTTP_404"
+        "curl_28"
       ],
       "tid": "52",
       "state": "cached",
@@ -87,11 +87,9 @@
       "section": "AI漫剧",
       "name": "AI漫剧｜量子",
       "passed": 0,
-      "tested": 3,
+      "tested": 0,
       "errors": [
-        "playlist_HTTP_404",
-        "detail_curl_28",
-        "playlist_HTTP_404"
+        "curl_28"
       ],
       "tid": "52",
       "state": "cached",
@@ -121,11 +119,9 @@
       "section": "短剧",
       "name": "短剧｜量子",
       "passed": 0,
-      "tested": 3,
+      "tested": 0,
       "errors": [
-        "playlist_HTTP_404",
-        "playlist_HTTP_404",
-        "detail_curl_28"
+        "curl_28"
       ],
       "tid": "46",
       "state": "cached",

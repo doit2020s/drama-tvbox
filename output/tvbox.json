@@ -61,8 +61,20 @@
       "filterable": 0
     },
     {
+      "key": "short_bd",
+      "name": "AI短剧｜百度资源",
+      "type": 1,
+      "api": "https://api.apibdzy.com/api.php/provide/vod/?t=54",
+      "categories": [
+        "ai短剧"
+      ],
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
       "key": "comic_bf",
-      "name": "AI漫剧｜暴风",
+      "name": "AI漫剧｜暴风（待复检）",
       "type": 1,
       "api": "https://bfzyapi.com/api.php/provide/vod/?t=68",
       "categories": [
@@ -74,23 +86,11 @@
     },
     {
       "key": "short_lz",
-      "name": "短剧｜量子",
+      "name": "短剧｜量子（待复检）",
       "type": 1,
       "api": "https://cj.lziapi.com/api.php/provide/vod/from/lzm3u8/?t=46",
       "categories": [
         "短剧"
-      ],
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0
-    },
-    {
-      "key": "short_bd",
-      "name": "AI短剧｜百度资源",
-      "type": 1,
-      "api": "https://api.apibdzy.com/api.php/provide/vod/?t=54",
-      "categories": [
-        "ai短剧"
       ],
       "searchable": 1,
       "quickSearch": 1,
